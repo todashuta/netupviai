@@ -6,7 +6,7 @@ import (
 
 	"github.com/BurntSushi/toml"
 	"github.com/koron/go-arch"
-	"github.com/todashuta/netupvim/netup"
+	"github.com/todashuta/netupviai/netup"
 )
 
 // config represents netup's configuration.
@@ -42,7 +42,7 @@ type config struct {
 	// ExeRotateCount is used for executable files rotation.
 	ExeRotateCount int `toml:"exe_rotate_count"`
 
-	// DisableSelfUpdate disables netupvim's self update.
+	// DisableSelfUpdate disables netupviai's self update.
 	DisableSelfUpdate bool `toml:"disable_self_update"`
 }
 
@@ -84,7 +84,7 @@ func (c *config) getGithubUser() string {
 	if c.GithubUser != "" {
 		return c.GithubUser
 	}
-	v, _ := os.LookupEnv("NETUPVIM_GITHUB_USER")
+	v, _ := os.LookupEnv("NETUPVIAI_GITHUB_USER")
 	return v
 }
 
@@ -92,7 +92,7 @@ func (c *config) getGithubToken() string {
 	if c.GithubToken != "" {
 		return c.GithubToken
 	}
-	v, _ := os.LookupEnv("NETUPVIM_GITHUB_TOKEN")
+	v, _ := os.LookupEnv("NETUPVIAI_GITHUB_TOKEN")
 	return v
 }
 

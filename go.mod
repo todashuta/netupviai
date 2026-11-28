@@ -1,4 +1,4 @@
-module github.com/todashuta/netupvim
+module github.com/todashuta/netupviai
 
 go 1.27
 

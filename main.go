@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/todashuta/netupvim/netup"
+	"github.com/todashuta/netupviai/netup"
 )
 
 var (
@@ -22,7 +22,7 @@ var (
 )
 
 func setup() error {
-	conf, err := loadConfig("netupvim.ini")
+	conf, err := loadConfig("netupviai.ini")
 	if err != nil {
 		return err
 	}
@@ -71,7 +71,7 @@ func shouldSelfUpdate() bool {
 	if !selfUpdate {
 		return false
 	}
-	_, err := os.Stat(filepath.Join(targetDir, "netupvim.exe"))
+	_, err := os.Stat(filepath.Join(targetDir, "netupviai.exe"))
 	return err == nil
 }
 
@@ -79,7 +79,7 @@ func run() error {
 	if err := setup(); err != nil {
 		return err
 	}
-	workDir := filepath.Join(targetDir, "netupvim")
+	workDir := filepath.Join(targetDir, "netupviai")
 	// update vim
 	vimSrc, ok := vimSet[sourceName]
 	if !ok {
@@ -94,9 +94,9 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	// try to update netupvim
+	// try to update netupviai
 	if shouldSelfUpdate() {
-		netup.LogInfo("trying to update netupvim")
+		netup.LogInfo("trying to update netupviai")
 		err := netup.Update(
 			targetDir,
 			workDir,
@@ -104,7 +104,7 @@ func run() error {
 			netup.Arch{Name: "X86"},
 			restore)
 		if err != nil {
-			netup.LogInfo("failed to udate netupvim: %s", err)
+			netup.LogInfo("failed to udate netupviai: %s", err)
 		}
 	}
 	return nil
@@ -121,7 +121,7 @@ Options are:
 }
 
 func showVersion() {
-	fmt.Fprintf(os.Stderr, "netupvim version %s\n", version)
+	fmt.Fprintf(os.Stderr, "netupviai version %s\n", version)
 }
 
 func main() {

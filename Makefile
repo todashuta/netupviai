@@ -24,21 +24,21 @@ report:
 	@echo ""
 	golint ./...
 
-exe: netupvim.exe
+exe: netupviai.exe
 
 release: clean zip
 .PHONY: release
 
-zip: netupvim-$(VERSION).zip
+zip: netupviai-$(VERSION).zip
 
 clean:
 	go clean
-	rm -f netupvim-v*.zip
+	rm -f netupviai-v*.zip
 
 .PHONY: test lint cyclo report zip
 
-netupvim-$(VERSION).zip: netupvim.exe
-	zip -r9 netupvim-$(VERSION).zip netupvim.exe UPDATE.bat RESTORE.bat
+netupviai-$(VERSION).zip: netupviai.exe
+	zip -r9 netupviai-$(VERSION).zip netupviai.exe UPDATE.bat RESTORE.bat
 
-netupvim.exe:
+netupviai.exe:
 	GOOS=windows GOARCH=386 go build -ldflags="-X main.version=$(VERSION)"
