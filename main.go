@@ -15,7 +15,7 @@ var (
 
 var (
 	targetDir  = "."
-	sourceName = "release"
+	sourceName = "kaoriya_release"
 	cpu        string
 	restore    bool
 	selfUpdate = true
@@ -31,7 +31,7 @@ func setup() error {
 	var (
 		helpOpt    = flag.Bool("h", false, "show this message")
 		targetOpt  = flag.String("t", conf.getTargetDir(), "target dir to upgrade/install")
-		sourceOpt  = flag.String("s", conf.getSource(), "source of update: release,develop,canary")
+		sourceOpt  = flag.String("s", conf.getSource(), "source of update: kaoriya_release,kaoriya_develop,kaoriya_canary,vim.org,viai")
 		restoreOpt = flag.Bool("restore", false, "force download & extract all files")
 		versionOpt = flag.Bool("version", false, "show version")
 	)

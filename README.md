@@ -2,8 +2,9 @@
 
 [Jump to English](#english)
 
-netupviai は Windows 用の Vim (香り屋版) をネットワーク経由で更新、修復、もしく
+netupviai は Windows 用の Vim (とその親戚) をネットワーク経由で更新、修復、もしく
 はインストールするためのプログラムです。
+<https://github.com/koron/netupvim> をベースに改変を加えています。
 
 ## 使い方
 
@@ -84,7 +85,7 @@ netupviai は、実行時のカレントディレクトリにある設定ファ�
 
 項目                    |説明
 ------------------------|-----------------------------------------------------
-`source`                |取得・更新するリリースの種類。release, develop, canary, vim.org, viai のいずれか。デフォルトは release
+`source`                |取得・更新するリリースの種類。vim.org, viai, kaoriya_release, kaoriya_develop, kaoriya_canary のいずれか。デフォルトは vim.org
 `target_dir`            |更新対象のディレクトリ。デフォルトはカレントディレクトリで、通常は指定する必要はない
 `cpu`                   |CPUの種類: x86, amd64 のどちらかで、デフォルトは自動判定
 `github_token`          |更新確認を頻繁に行えるようにするためのトークン。取得方法は別セクションを参照。環境変数 `NETUPVIAI_GITHUB_TOKEN` でも設定できる
@@ -93,45 +94,46 @@ netupviai は、実行時のカレントディレクトリにある設定ファ�
 `log_rotate_count`      |ログローテーションの世代数
 `exe_rotate_count`      |実行ファイルローテーションの世代数
 `disable_self_update`   |netupviai 自身の更新を抑制する
-                               
-### 開発版の利用
 
-開発版を利用したい場合には、設定ファイルの `source` プロパティを以下のように設
-定してください。
+#### source について
 
-```ini
-# 開発版
-source = "develop"
-```
+**Vim本家**
 
-また人柱版を利用したい場合には、以下のように設定してください。
-
-```ini
-# 人柱版
-source = "canary"
-```
-
-同様に、<https://github.com/vim/vim-win32-installer> で配布されている本家の最新
-のVimを利用できます。設定ファイルに以下の記述をしてください。
+<https://github.com/vim/vim-win32-installer> で配布されている本家のVimを利用する場合は、
+設定ファイルに以下の記述をしてください。
 
 ```ini
 # vim/vim-win32-installer 版
 source = "vim.org"
 ```
 
-同様に、<https://github.com/viai-editor/viai-win32-installer> で配布されている
-viai を利用できます。設定ファイルに以下の記述をしてください。
+**ViAI**
+
+<https://github.com/viai-editor/viai-win32-installer> で配布されているViAIを利用する場合は、
+設定ファイルに以下の記述をしてください。
 
 ```ini
 # viai-editor/viai-win32-installer 版
 source = "viai"
 ```
 
-これらの版はあくまでも開発・実験用であり、予告なく不安定な動作の Vim が配信され
-る可能性があることに留意してください。
+**香り屋版**
 
-また、一度 netupviai を実行した後で `source` プロパティを変更した場合の動作は未
-定義です。直近でサポートする予定はありません。
+kaoriya_release、kaoriya_develop、kaoriya_canary は香り屋版の Vim を取得します。
+香り屋版は 2020年7月から更新が止まっており、取得できるのは Vim 8.2 です。
+最新の Vim が必要な場合は vim.org もしくは viai を選んでください。
+フォーク元の netupvim で使える設定値との対応関係は以下のとおりです。
+
+netupviai         |netupvim
+------------------|-----------------
+`kaoriya_release` |`release`
+`kaoriya_develop` |`develop` (開発版)
+`kaoriya_canary`  |`canary` (人柱版)
+
+**source の変更について**
+
+一度 netupviai を実行した後で `source` プロパティを変更した場合の動作は未定義です。
+直近でサポートする予定はありません。
 
 ### 実行回数制限
 
@@ -148,7 +150,7 @@ netupviai は GitHub API の回数制限の影響を受けます。そのため�
 です。
 
 ```ini
-github_token = "0123456789abcdef0123456789abcdef'
+github_token = "0123456789abcdef0123456789abcdef"
 ```
 
 トークンを作成する方法は [Creating an access token for command-line use][1] を
@@ -160,8 +162,9 @@ token" では、1つもスコープを選択しないで構いません。
 
 # English
 
-netupviai is a program to update, restore or install Vim (+kaoriya version) for
+netupviai is a program to update, restore or install Vim (and its relatives) for
 Windows.
+It is based on <https://github.com/koron/netupvim> with modifications.
 
 ## How to use
 
@@ -243,7 +246,7 @@ Configurable items by the file are listed in below:
 
 Item                    |Description
 ------------------------|-----------------------------------------------------
-`source`                | Channel to update: one of "release", "develop", "canary", "vim.org" or "viai". Default is "release".
+`source`                | Channel to update: one of "vim.org", "viai", "kaoriya_release", "kaoriya_develop" or "kaoriya_canary". Default is "vim.org".
 `target_dir`            | Direct to update. Default is current directory, and shouldn't be set usually.
 `cpu`                   | CPU architecture: one of "x86" or "amd64". Default will be detected automatically.
 `github_token`          | The GitHub's token to check update more frequently. See other section for more details. It can be set by `NETUPVIAI_GITHUB_TOKEN` env.
@@ -253,7 +256,70 @@ Item                    |Description
 `exe_rotate_count`      | Number of generations for ".exe" file rotation.
 `disable_self_update`   | Disable netupviai's self update.
 
-### TODO: translate other sections.
+#### About source
+
+**Vim official**
+
+To use the Vim distributed at
+<https://github.com/vim/vim-win32-installer>, write the following in the
+configuration file.
+
+```ini
+# vim/vim-win32-installer
+source = "vim.org"
+```
+
+**ViAI**
+
+To use the ViAI distributed at
+<https://github.com/viai-editor/viai-win32-installer>, write the following in
+the configuration file.
+
+```ini
+# viai-editor/viai-win32-installer
+source = "viai"
+```
+
+**Kaoriya**
+
+`kaoriya_release`, `kaoriya_develop` and `kaoriya_canary` download Kaoriya's
+Vim. Kaoriya's Vim has not been updated since July 2020, so it is Vim 8.2. If
+you need a recent Vim, choose `vim.org` or `viai`.
+
+The correspondence with the values available in the original netupvim is
+below.
+
+netupviai         |netupvim
+------------------|-----------------
+`kaoriya_release` |`release`
+`kaoriya_develop` |`develop` (development version)
+`kaoriya_canary`  |`canary` (canary version)
+
+**Changing source**
+
+Changing the `source` property after you have run netupviai once is undefined.
+We have no plan to support it in the near future.
+
+### Rate limit
+
+netupviai is affected by the GitHub API's rate limit. Running it many times in
+a short time (60 times per hour) makes the update check fail. The limit is
+applied per IP address, so when several computers connect through a router,
+they share the limit.
+
+To relax the limit, create a GitHub Personal access token and set it to
+netupviai. The token extends the limit to 5000 times per hour. Set it with
+`github_token` in the configuration file or the `NETUPVIAI_GITHUB_TOKEN`
+environment variable. The configuration file takes precedence over the
+environment variable. An example of netupviai.ini is below.
+
+```ini
+github_token = "0123456789abcdef0123456789abcdef"
+```
+
+See [Creating an access token for command-line use][1] for how to create a
+token. The token does not need any scope for netupviai. In step 5, "Select the
+scopes you with to grant to this token", you can leave all scopes unselected.
 
 [1]: https://help.github.com/articles/creating-an-access-token-for-command-line-use/
 [2]: http://waman.hatenablog.com/entry/2015/12/09/085415

@@ -18,7 +18,7 @@ type vimSource struct {
 }
 
 var vimSet = map[string]vimSource{
-	"release": {
+	"kaoriya_release": {
 		Hint: "vim.exe",
 		Pack: netup.SourcePack{
 			arch.X86: &netup.GithubSource{
@@ -37,7 +37,7 @@ var vimSet = map[string]vimSource{
 			},
 		},
 	},
-	"develop": {
+	"kaoriya_develop": {
 		Hint: "vim.exe",
 		Pack: netup.SourcePack{
 			arch.X86: &netup.DirectSource{
@@ -52,7 +52,7 @@ var vimSet = map[string]vimSource{
 			},
 		},
 	},
-	"canary": {
+	"kaoriya_canary": {
 		Hint: "vim.exe",
 		Pack: netup.SourcePack{
 			arch.X86: &netup.DirectSource{

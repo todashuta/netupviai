@@ -12,8 +12,8 @@ import (
 // config represents netup's configuration.
 type config struct {
 
-	// Source is source of update: release, develop and canary.
-	// Default is "release"
+	// Source is source of update: kaoriya_release, kaoriya_develop,
+	// kaoriya_canary, vim.org and viai.  Default is "vim.org"
 	Source string `toml:"source"`
 
 	// TargetDir is target directory to update.  Default is current working
@@ -62,7 +62,7 @@ func (c *config) getSource() string {
 	if c.Source != "" {
 		return c.Source
 	}
-	return "release"
+	return "vim.org"
 }
 
 func (c *config) getTargetDir() string {
