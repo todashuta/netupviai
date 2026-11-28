@@ -6,7 +6,7 @@ import (
 
 	"github.com/BurntSushi/toml"
 	"github.com/koron/go-arch"
-	"github.com/koron/netupvim/netup"
+	"github.com/todashuta/netupvim/netup"
 )
 
 // config represents netup's configuration.

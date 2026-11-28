@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/koron/netupvim/netup"
+	"github.com/todashuta/netupvim/netup"
 )
 
 var (

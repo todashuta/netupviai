@@ -4,7 +4,7 @@ import (
 	"regexp"
 
 	"github.com/koron/go-arch"
-	"github.com/koron/netupvim/netup"
+	"github.com/todashuta/netupvim/netup"
 )
 
 // vimSource は -s オプションで選ぶ更新元ひとつ分の定義。
@@ -107,10 +107,13 @@ var vimSet = map[string]vimSource{
 	},
 }
 
+// netupPack は netupvim 自身を更新するための定義。
+// 本家 koron/netupvim のままだとフォークの netupvim.exe が上書きされるため、
+// リポジトリはフォーク元ではなくこのフォークを指す。
 var netupPack = netup.SourcePack{
 	arch.X86: &netup.GithubSource{
 		Name:    "netup",
-		User:    "koron",
+		User:    "todashuta",
 		Project: "netupvim",
 		NamePat: regexp.MustCompile(`^netupvim-.*\.zip$`),
 	},
