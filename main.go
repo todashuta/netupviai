@@ -81,15 +81,15 @@ func run() error {
 	}
 	workDir := filepath.Join(targetDir, "netupvim")
 	// update vim
-	vimPack, ok := vimSet[sourceName]
+	vimSrc, ok := vimSet[sourceName]
 	if !ok {
 		return fmt.Errorf("invalid source: %s", sourceName)
 	}
 	err := netup.Update(
 		targetDir,
 		workDir,
-		vimPack,
-		netup.Arch{Name: cpu, Hint: "vim.exe"},
+		vimSrc.Pack,
+		netup.Arch{Name: cpu, Hint: vimSrc.Hint},
 		restore)
 	if err != nil {
 		return err
